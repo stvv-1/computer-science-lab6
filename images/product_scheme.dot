@@ -1,0 +1,21 @@
+digraph G {
+ rankdir=LR; splines=true; nodesep=0.3; ranksep=0.8; fontname="DejaVu Sans";
+ node [shape=box, style="rounded,filled", fillcolor=white, fontname="DejaVu Sans", fontsize=11];
+ edge [fontname="DejaVu Sans", fontsize=9];
+ visitor [label="Посетитель"]; editor [label="Автор / редактор /\nглавный редактор"];
+ subgraph cluster_ui { label="Проектируемые страницы и формы"; style=filled; fillcolor="#eaf2ff";
+  home [label="Главная"]; section [label="Страница раздела\n(список Views)"]; page [label="Страница материала"]; form [label="Форма обращения"]; admin [label="Форма редактирования"]; }
+ subgraph cluster_core { label="Ядро Drupal"; style=filled; fillcolor="#eeeeee";
+  views [label="Views"]; perms [label="Роли и права"]; flow [label="Workflows +\nContent Moderation"]; api [label="JSON:API\n(только чтение)"]; }
+ subgraph cluster_contrib { label="Сторонние модули Drupal"; style=filled; fillcolor="#fff4dd";
+  wa [label="Workbench Access\n(редакторы по разделам)"]; wf [label="Webform"]; }
+ subgraph cluster_data { label="Контент и данные"; style=filled; fillcolor="#e9f7e9";
+  mat [label="Материал\n(новость / страница)"]; sec [label="Раздел\n(термин таксономии)"]; sub [label="Обращение"]; }
+ ext1 [label="Внешняя CRM\n(предположение)", style="rounded,filled,dashed"];
+ ext2 [label="Внешний клиент:\nпартнёрский сайт\n(предположение)", style="rounded,filled,dashed"];
+ visitor -> home; home -> section [label="выбор раздела"]; section -> page [label="открытие"];
+ section -> views [label="запрос списка"]; views -> mat [label="чтение опубликованного"]; mat -> sec [label="относится к"];
+ editor -> admin [label="текст, раздел"]; admin -> perms [label="проверка прав"]; perms -> wa [label="проверка раздела"]; wa -> flow; flow -> mat [label="черновик / проверка /\nпубликация"];
+ visitor -> form; form -> wf [label="имя, email, текст"]; wf -> sub [label="сохранение"]; wf -> ext1 [label="HTTP POST"];
+ ext2 -> api [label="GET"]; api -> mat [label="чтение"];
+}
